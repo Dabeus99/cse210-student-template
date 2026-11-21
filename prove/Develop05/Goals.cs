@@ -106,9 +106,9 @@ public void DisplayGoals()
     }
 
 public void DisplayScore()
-    {
-        Console.WriteLine($"You have {_totalScore} points.");
-    }
+{
+    Console.WriteLine($"You have {_totalScore} points. Level {GetLevel()}");
+}
 
 
 //study this
@@ -116,6 +116,8 @@ public void RecordEvent()
 {
     DisplayGoals();
     Console.Write("Which goal did you accomplish? ");
+
+    
 
     if (int.TryParse(Console.ReadLine(), out int number)
         && number >= 1 && number <= _goals.Count)
@@ -129,6 +131,11 @@ public void RecordEvent()
         Console.WriteLine("Invalid goal number.");
     }
 }
+
+private int GetLevel()
+    {
+        return _totalScore / 500 +1; 
+    }
 
     
 
