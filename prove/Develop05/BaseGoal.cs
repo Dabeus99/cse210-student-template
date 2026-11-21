@@ -1,4 +1,3 @@
-using System.Diagnostics.Contracts;
 
 abstract class BaseGoal
 {
@@ -7,13 +6,13 @@ abstract class BaseGoal
     private int _points;
     private bool _status;
 
-    public BaseGoal(string name, string description, int points, bool status = false)
-    {
-        _name = name;
-        _description = description;
-        _points = points;
-        _status = status; 
-    }
+public BaseGoal(string name, string description, int points, bool status = false)
+{
+    _name = name;
+    _description = description;
+    _points = points;
+    _status = status; 
+}
 
 public BaseGoal()
     {
@@ -30,7 +29,7 @@ public BaseGoal()
     public virtual string GetConsoleString()
     {
         string checkbox = _status ? "[X]" : "[ ]";
-        return $"{checkbox} {_name} {_description} {_points} {_status}";
+        return $"{checkbox} {_name} ({_description})";
     }
     abstract public int RecordEvent();
     public virtual string GetFileSystemString()

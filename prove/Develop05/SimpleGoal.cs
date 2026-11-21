@@ -16,10 +16,10 @@ class SimpleGoal : BaseGoal
             return GetPoints();
     }
 
-
-
     public override string GetFileSystemString()
     {
         return $"simple|{base.GetFileSystemString()}";
     }
+
+    
 }

@@ -6,6 +6,10 @@ class EternalGoal : BaseGoal
     {
     }
 
+    public EternalGoal() : base()
+    {
+        
+    }
     public override int RecordEvent()
     {
             return GetPoints();
