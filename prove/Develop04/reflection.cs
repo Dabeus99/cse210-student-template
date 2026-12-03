@@ -45,8 +45,8 @@ private List<string> _prompts = new List<string>
 
         while (!HasTimerExpired())
         {
-            string quetion = PickUnused(_questions, _unusedQuestions);
-            DisplaySpinner(_questions +" ", 5);
+            string question = PickUnused(_questions, _unusedQuestions);
+            DisplaySpinner(question +" ", 5);
         }
 
         DisplayEnding();
