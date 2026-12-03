@@ -5,7 +5,6 @@
     "markdown": false,
     "scminput": false,
     "javascript": false,
-    "html": true,
-    "csharp": false
+    "html": true
   }
 }
