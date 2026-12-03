@@ -102,5 +102,23 @@ protected void DisplaySpinner(string message, int seconds)
         Console.WriteLine();
     }
 
+private Random _random = new Random();
+
+protected string PickUnused(List<string> allItems, List<string> remainingItems)
+    {
+        if (remainingItems.Count == 0)
+        {
+            remainingItems.AddRange(allItems);
+        }
+
+        int index = _random.Next(remainingItems.Count);
+        string item = remainingItems[index];
+        remainingItems.RemoveAt(index);
+
+        return item;
+    }
+
+   
+
 
 }

@@ -2,6 +2,10 @@ class Program
 {
     static void Main(string[] args)
     {
+        BreathingActivity breathing = new BreathingActivity();
+        ReflectionActivity reflection = new ReflectionActivity();
+        ListingActivity listing = new ListingActivity();
+
         string choice = "";
 
         while (choice != "4")
@@ -18,18 +22,15 @@ class Program
 
             if (choice == "1")
             {
-                BreathingActivity activity = new BreathingActivity();
-                activity.RunActivity();
+                breathing.RunActivity();
             }
             else if (choice == "2")
             {
-                ReflectionActivity activity = new ReflectionActivity();
-                activity.RunActivity();
+                reflection.RunActivity();
             }
-           else if (choice == "3")
+            else if (choice == "3")
             {
-                ListingActivity activity = new ListingActivity();
-                activity.RunActivity();
+                listing.RunActivity();
             }
         }
     }

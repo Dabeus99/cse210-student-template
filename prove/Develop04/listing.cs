@@ -1,5 +1,6 @@
 class ListingActivity : BaseActivity
 {
+    private List<string> _unusedPrompts = new List<string>();
     private List<string> _prompts = new List<string>
     {
         "Who are people that you appreciate?",
@@ -19,14 +20,14 @@ class ListingActivity : BaseActivity
     {
         StartActivity();
 
-        Random random = new Random();
-        int index = random.Next(_prompts.Count);
+        string prompt = PickUnused(_prompts, _unusedPrompts);
+        Console.WriteLine(prompt);
 
-        Console.WriteLine(_prompts[index]);
+    
         RunCountDown("Begin listing in...", 5);
 
         int count = 0;
-Timer();
+        Timer();
 
 while (!HasTimerExpired())
 {

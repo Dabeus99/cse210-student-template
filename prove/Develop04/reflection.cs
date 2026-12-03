@@ -10,6 +10,8 @@ class ReflectionActivity : BaseActivity
     "How could this experience help you in the future?"
 };
 
+private List<string> _unusedPrompts = new List<string>();
+private List<string> _unusedQuestions = new List<string>();
 private List<string> _prompts = new List<string>
 {
     "Think of a time when you stood up for someone else.",
@@ -32,10 +34,8 @@ private List<string> _prompts = new List<string>
        
         StartActivity();
 
-        Random random = new Random();
+        string prompt = PickUnused(_prompts, _unusedPrompts);
 
-        int promptIndex = random.Next(_prompts.Count);
-        string prompt = _prompts[promptIndex];
 
         Console.WriteLine(prompt);
         Console.WriteLine("Press Enter when you have an experience in mind.");
@@ -45,8 +45,8 @@ private List<string> _prompts = new List<string>
 
         while (!HasTimerExpired())
         {
-            int index = random.Next(_questions.Count);
-            DisplaySpinner(_questions[index] +" ", 5);
+            string quetion = PickUnused(_questions, _unusedQuestions);
+            DisplaySpinner(_questions +" ", 5);
         }
 
         DisplayEnding();
